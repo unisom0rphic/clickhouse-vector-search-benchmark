@@ -6,8 +6,8 @@ project:
 docker:
   container_name: chvecbench-clickhouse
   image_tag: "${CLICKHOUSE_VERSION:-26.8.44.3}"
-  memory_gb: 6
-  max_server_memory_gb: 4.5
+  memory_gb: 4
+  max_server_memory_gb: 3 
   cpus: 4
 
 clickhouse:

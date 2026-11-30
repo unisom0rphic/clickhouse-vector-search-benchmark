@@ -1,6 +1,6 @@
 <clickhouse>
     <!-- Container memory limit is 6 GiB. Leave headroom for the OS and server overhead. -->
-    <max_server_memory_usage>4831838208</max_server_memory_usage>
+    <max_server_memory_usage>3221225472</max_server_memory_usage>
     <mark_cache_size>524288000</mark_cache_size>
     <uncompressed_cache_size>0</uncompressed_cache_size>
 
