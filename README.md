@@ -34,26 +34,18 @@ The benchmark generates rating thresholds from the existing `avgrating` values a
 
 ## Reproduce the main run
 
-Use Python 3.12.14 and Docker with Compose v2. The checked-in configuration is a starting point for smoke testing and reproducing the main run.
+Use Python 3.12.14 and Docker with Compose v2. Use [`configs/main.yaml`](configs/main.yaml) for the main run.
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"
 cp .env.example .env
-cp configs/pilot.yaml configs/main.yaml
 ```
 
 On Windows PowerShell, activate the environment with `.\.venv\Scripts\Activate.ps1`. The default image is ClickHouse 26.8.44.3. Compose configures 4 CPUs and a 4 GiB container memory limit, and the ClickHouse profile uses up to four query threads.
 
-Edit the following fields in `configs/main.yaml`, keeping the other values from the checked-in configuration.
-
-| YAML field | Value |
-| --- | --- |
-| `project.output_dir` | `results/main` |
-| `qbit.precision` | `[4, 8, 10, 12, 16]` |
-
-Keep `source.queries.count` and `workload.query_count` at 12 and `execution.repeats` at 2. Run the following from the repository root.
+Run the following from the repository root.
 
 ```bash
 python benchmark.py download-morevec
