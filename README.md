@@ -19,7 +19,7 @@ The table shows top-10 results at 10.96% selectivity. Server latency p50 is the 
 
 - QBit at 12 bits reached mean recall of 0.950–0.992 across the eight selectivity and top-k scenarios. It read about 25% fewer bytes than Exact, while Exact had lower median latency in all eight.
 - HNSW with `ef_search=128` and fetch multiplier 2.0 reached 0.983 Recall@10 at 17.50 ms p50 without a filter. With the 1.34% filter, explicit postfiltering filled 9.2% of the requested results on average at 17.75 ms p50.
-- Exact and ExactPrefilter matched the ground truth in every measured case. The warmed vector index cache occupied 1.72 GiB. Container memory samples were unavailable for the main run.
+- Exact and ExactPrefilter matched the ground truth in every measured case. The warmed vector index cache occupied 1.72 GiB.
 
 These observations apply to the measured Movies workload on one ClickHouse version. The 12-query sample provides limited coverage of GLS groups and latency tails.
 
